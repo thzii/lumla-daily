@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch ôn thi HK261</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study planner: calm, exact, nothing decorative
+   IDEA a printed exam timetable: phiếu báo thi on Bách Khoa blue, then a ruled day planner
+   PICTURE 23-day load strip: stacked self-study hours per subject, exam pins, today ring
+   COLOUR BK blue band, white ground, one hue per subject used everywhere
+   TYPE Be Vietnam Pro 800 for titles and times, 400 for text
+   LAYOUT blue band (title + 5 exam tickets) / chart / planner list + sticky progress panel; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1222);--ink:light-dark(#121826,#e8ecf5);--mut:light-dark(#566074,#9ba5b9);--line:light-dark(#e3e7ef,#242d44);--soft:light-dark(#f3f5fa,#141c30);--bk:#0b3a9e;--bkt:light-dark(#0b3a9e,#9db8ff);
+--ctrr:#e5484d;--dl:#8e4ec6;--lt:#3e63dd;--hcm:#e0a100;--gt:#12a594;--ielts:#e93d82;--proj:#f76808;--plan:#8b8d98;--fix:light-dark(#b9c0ce,#46506a);--rest:light-dark(#d5dae4,#323b52);--exam:var(--bkt)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--bkt);outline-offset:2px}
+.top{background:var(--bk);color:#fff;padding:clamp(24px,4vw,44px) 0 clamp(20px,3vw,32px)}
+.hd{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.sub{margin:10px 0 0;color:#d9e3ff;max-width:62ch}
+.cd{text-align:right}
+.cd b{display:block;font-size:clamp(44px,6vw,68px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.cd span{color:#d9e3ff;font-size:14px}
+.tix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.tk{background:#fff;color:#121826;border-radius:12px;padding:14px 14px 12px;position:relative}
+.tk .dt{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tk .tm{font-size:14px;color:#3b4660;white-space:nowrap}
+.tk .nm{font-weight:600;margin:8px 0 10px;line-height:1.3;font-size:15px}
+.tk .nm i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}
+.tk .rm{font-size:13px;color:#566074;border-top:1px dashed #c3cbe0;padding-top:8px}
+.tk .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 6px}
+.tk .left{font-size:13px;font-weight:600;background:#e9efff;color:#0b3a9e;border-radius:999px;padding:1px 9px;white-space:nowrap}
+@media(max-width:800px){.tix{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tk{flex:0 0 178px;scroll-snap-align:start}.cd{text-align:left}}
+.chart{padding-top:30px;padding-bottom:6px}
+.chart h2{font-size:clamp(20px,2.2vw,24px);line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.cap{margin:6px 0 12px;color:var(--mut);font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 14px;font-size:14px}
+.leg span,.wks span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.leg i,.wks i,.pn i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.scroll{overflow-x:auto}
+.sw{min-width:620px}
+.g{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:4px}
+.wkr div{font-size:13px;font-weight:600;color:var(--mut);border-top:2px solid var(--line);padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{height:210px;align-items:end;margin-top:6px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 31.5px);background-position:0 100%;border-bottom:1px solid var(--ink)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;border:0;background:none;padding:0;cursor:pointer;border-radius:4px 4px 0 0}
+.col:hover .stk{filter:brightness(1.08)}
+.col .v{font-size:13px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;line-height:1.4}
+.stk{display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden}
+.stk span{display:block;background:var(--c)}
+.dts div{text-align:center;font-size:13px;padding-top:4px;color:var(--mut);font-variant-numeric:tabular-nums}
+.dts .now b{display:inline-block;background:var(--bk);color:#fff;border-radius:999px;padding:0 6px}
+.dts b{font-weight:600;color:var(--ink)}
+.exr{min-height:44px}
+.exr div{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px}
+.exr em{font-style:normal;font-size:13px;font-weight:800;color:var(--bkt)}
+.exr i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding-top:26px;padding-bottom:64px;align-items:start}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs button{flex:none;font-size:15px;font-weight:600;padding:9px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bk);color:#fff;border-color:var(--bk)}
+.tabs .tb{border-color:var(--bkt);color:var(--bkt)}
+@media(min-width:900px){.tabs{position:sticky;top:0;z-index:5;flex-wrap:wrap;overflow:visible}}
+.wk h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:22px 0 6px;font-weight:800;text-wrap:balance}
+.goal{margin:0 0 10px;max-width:70ch}
+.wks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut);margin:0}
+.wks .tot{font-weight:600;color:var(--ink)}
+.day{margin-top:30px;scroll-margin-top:72px}
+.day>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.day h3{margin:0;font-size:20px;font-weight:800}
+.day .note{font-size:14px;color:var(--mut)}
+.day .sleep{font-size:13px;color:var(--mut);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.day .now{font-size:13px;font-weight:600;background:var(--bk);color:#fff;border-radius:999px;padding:1px 10px}
+.day.today>header{border-color:var(--bkt)}
+.row{display:grid;grid-template-columns:max-content 4px minmax(0,1fr) 44px;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start;transition:opacity .2s}
+.row .t{font-weight:800;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .t small{display:block;font-weight:500;font-size:13px;color:var(--mut);margin-top:3px}
+.row .t .nt{margin-top:0;color:var(--bkt);font-weight:600}
+.row .bar{align-self:stretch;border-radius:2px;background:var(--c)}
+.lab{display:block;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--c) 72%,var(--ink));white-space:nowrap}
+.tt{font-weight:600;line-height:1.35}
+.x{color:var(--mut);font-size:15px;margin-top:3px;max-width:68ch}
+.k-fix .bar{background:repeating-linear-gradient(45deg,var(--fix) 0 3px,transparent 3px 6px)}
+.k-fix .tt,.k-rest .tt{font-weight:500;color:var(--mut)}
+.k-fix .t,.k-rest .t{color:var(--mut);font-weight:600}
+.k-exam{background:color-mix(in srgb,var(--bk) 9%,transparent);border-radius:8px;padding-left:10px;padding-right:6px}
+.k-exam .tt{font-weight:800;font-size:17px}
+.k-exam .lab{color:var(--bkt)}
+.ck{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:10px}
+.ck span{width:24px;height:24px;border-radius:7px;border:2px solid color-mix(in srgb,var(--c) 70%,var(--ink));display:grid;place-items:center}
+.ck[aria-pressed=true] span{background:var(--c);border-color:var(--c)}
+.ck[aria-pressed=true] span::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(0,-1px) rotate(45deg)}
+.done .tt{text-decoration:line-through;color:var(--mut)}
+.row.off{opacity:.22}
+.side .box{position:sticky;top:16px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.side h3{margin:0;font-size:18px;font-weight:800}
+.ov{margin:2px 0 4px;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.sync{margin:0 0 12px;font-size:13px;color:var(--mut)}
+.sync[data-ok="1"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gt);margin-right:6px;vertical-align:1px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;width:100%;text-align:left;border:1px solid transparent;background:none;padding:7px 8px;min-height:44px;border-radius:9px;cursor:pointer}
+.pr:hover{background:var(--soft)}
+.pr.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.pn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.ph{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.pb span{display:block;height:100%;background:var(--c);border-radius:3px}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 12px}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600}
+.act .arm{border-color:var(--ctrr);color:var(--ctrr)}
+.side details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.side summary{cursor:pointer;font-weight:600;min-height:32px}
+.side ul{padding-left:18px;margin:6px 0 0;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:800}
+.card h3 i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.card .meta{font-size:14px;color:var(--mut);margin:4px 0 0}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin:5px 0}
+.ph2{margin:22px 0 0;padding:0;list-style:none}
+.ph2 li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ph2 .when{font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ielts)}
+.ph2 b{display:block}
+.note2{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--soft);max-width:75ch}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side .box{position:static}}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{gap:0 10px}.row .t{font-size:16px}.ph2 li{grid-template-columns:minmax(0,1fr)}.x{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.row{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="hd">
+   <div>
+    <h1>Lịch học và ôn thi cuối kỳ</h1>
+    <p class="sub">Học kỳ 20261 · 2/12 → 24/12/2026 · 5 môn, mục tiêu A cả 5 (TTHCM thi ≥ 7,3). Đánh dấu từng buổi khi xong; tiến độ được lưu trên trình duyệt của máy đang dùng.</p>
+   </div>
+   <div class="cd"><b id="cdn">–</b><span id="cdl">ngày đến ca thi đầu</span></div>
+  </div>
+  <div class="tix" id="tix"></div>
+ </div>
+</header>
+
+<section class="chart wrap" aria-labelledby="find">
+ <h2 id="find">Tải học mỗi ngày</h2>
+ <p class="cap">Cột là giờ tự học mỗi ngày, không tính giờ lên lớp, đi dạy và gia sư IELTS. Vạch ngang cách nhau 2 giờ. Ô trống giữa các khối là giờ nghỉ, ăn uống, di chuyển. Bấm một cột để mở ngày đó.</p>
+ <div class="leg" id="leg"></div>
+ <div class="scroll"><div class="sw">
+  <div class="g wkr" id="wkr"></div>
+  <div class="g bars" id="bars"></div>
+  <div class="g dts" id="dts"></div>
+  <div class="g exr" id="exr"></div>
+ </div></div>
+</section>
+
+<div class="main wrap">
+ <div>
+  <nav class="tabs" id="tabs" aria-label="Chọn tuần">
+   <button class="tb" id="go-today" type="button">Hôm nay</button>
+   <button type="button" data-v="tuan-1">Tuần 1 · 2–6/12</button>
+   <button type="button" data-v="tuan-2">Tuần 2 · 7–13/12</button>
+   <button type="button" data-v="tuan-3">Tuần 3 · 14–20/12</button>
+   <button type="button" data-v="tuan-thi">Tuần thi · 21–24/12</button>
+   <button type="button" data-v="ielts">IELTS</button>
+  </nav>
+
+  <section id="v-week"></section>
+
+  <section id="v-ielts" hidden>
+   <div class="wk"><h2>IELTS: giữ nhịp trong mùa thi, tăng tốc sau 24/12</h2>
+   <p class="goal">Mục tiêu 6.5–7.5 trước 15/3 từ band 5.5.</p></div>
+   <ol class="ph2">
+    <li><span class="when">3–14/12</span><div><b>Trong mùa thi</b>5 buổi gia sư (3, 5, 10, 12 và 14/12), mỗi buổi có một khối 3–4 giờ học và làm BTVN ngay trước đó, tổng khoảng 16 giờ tự học. Từ 15/12 tạm dừng IELTS.</div></li>
+    <li><span class="when">25–27/12</span><div><b>Nghỉ</b>Hồi phục sau kỳ thi.</div></li>
+    <li><span class="when">28/12–10/1</span><div><b>Thi thử và lập nhịp</b>Một full test để biết band từng kỹ năng; tự học khoảng 2 giờ mỗi ngày ngoài buổi gia sư.</div></li>
+    <li><span class="when">11/1–5/2</span><div><b>Xây kỹ năng</b>Listening và Reading hằng ngày; Writing Task 1 và Task 2; Speaking theo bộ đề dự đoán quý 1/2027.</div></li>
+    <li><span class="when">Tết</span><div><b>Giữ nhịp</b>Từ vựng và nghe.</div></li>
+    <li><span class="when">15/2–8/3</span><div><b>Nước rút</b>Full test bấm giờ, dồn vào kỹ năng thấp nhất.</div></li>
+    <li><span class="when">9–15/3</span><div><b>Tuần cuối</b>Giảm tải, ôn Writing và Speaking.</div></li>
+   </ol>
+   <p class="note2">Lên 6.5 trong khoảng 11 tuần sau kỳ thi là khả thi nếu giữ đều khoảng 2 giờ tự học mỗi ngày cộng buổi gia sư. Từ 7.0 trở lên thường cần Writing và Speaking tăng rõ, nên thi thử 2 tuần một lần để biết có cần chỉnh mục tiêu hay ngày thi không.</p>
+  </section>
+ </div>
+
+ <aside class="side">
+  <div class="box">
+   <h3>Tiến độ theo môn</h3>
+   <p class="ov" id="ov"></p>
+   <p class="sync" id="sync">Đang kết nối để đồng bộ…</p>
+   <div id="prog"></div>
+   <p class="hint">Bấm vào một môn để chỉ làm nổi các buổi của môn đó; bấm lần nữa để bỏ lọc.</p>
+   <div class="act"><button type="button" id="reset">Xóa đánh dấu</button></div>
+   <details>
+    <summary>Giả định khi lập lịch</summary>
+    <ul>
+     <li>Ngủ khoảng 6 tiếng 15 phút; giờ dậy và giờ ngủ ghi ở đầu mỗi ngày. Khối kéo dài sau 0:00 ghi “qua đêm” và thuộc về ngày trước đó.</li>
+     <li>BTL Học sâu thứ Sáu 4/12 giả định 9:00–18:00, giờ cụ thể theo hẹn với bạn.</li>
+     <li>Buổi IELTS sáng thứ Hai 14/12 kéo dài 8:30–10:30.</li>
+     <li>Ngày có ca 7:00 ở CS2 tính dậy 5:45; chỉnh theo thời gian di chuyển của bạn.</li>
+     <li>Chủ đề Học sâu và Lập trình theo cấu trúc phổ biến của môn; sẽ khớp lại khi có syllabus.</li>
+    </ul>
+   </details>
+  </div>
+ </aside>
+</div>
+
+<script>
+{
+const D={"weeks":[{"id":"tuan-1","name":"Tuần 1","range":"2–6/12","title":"Dọn hết deadline","goal":"Report ĐACN (10 giờ) và BTL CTRR xong trong tuần này, BTL Học sâu cả ngày thứ Sáu, IELTS cho buổi 3/12 và 5/12. Tối CN bắt đầu ôn thi."},{"id":"tuan-2","name":"Tuần 2","range":"7–13/12","title":"Ôn vòng 1","goal":"Vòng 1 cho CTRR, Học sâu, Lập trình xen giữa giờ lên lớp, đi dạy và IELTS (buổi 10, 12 và 14/12). CTRR chủ yếu vào ban đêm."},{"id":"tuan-3","name":"Tuần 3","range":"14–20/12","title":"Tổng ôn · vòng 2","goal":"Chỉ còn ôn thi: mỗi ngày 3 khối dài. Từ 16/12 giờ ngủ lùi dần khoảng 45 phút mỗi đêm, từ 2:30 về 23:30, để sáng 21/12 dậy được lúc 5:45 cho ca thi 7:00."},{"id":"tuan-thi","name":"Tuần thi","range":"21–24/12","title":"5 ca thi trong 4 ngày","goal":"Khoảng trống giữa hai ca thi dành cho đúng môn thi kế tiếp."}],"exams":[{"d":"2026-12-21","s":"07:00","dur":90,"code":"CO3135","name":"Lập trình cho AI & KHDL","room":"BK.B6-506","k":"lt","target":"A (≥ 8,5)"},{"d":"2026-12-21","s":"13:00","dur":50,"code":"SP1037","name":"Tư tưởng Hồ Chí Minh","room":"BK.B6-113","k":"hcm","target":"thi ≥ 7,3"},{"d":"2026-12-23","s":"09:30","dur":70,"code":"CO1007","name":"Cấu trúc rời rạc","room":"BK.B6-205","k":"ctrr","target":"A (≥ 8,5)"},{"d":"2026-12-24","s":"07:00","dur":60,"code":"IM3047","name":"Giao tiếp trong kinh doanh","room":"BK.B6-208","k":"gt","target":"A (≥ 8,5)"},{"d":"2026-12-24","s":"13:00","dur":90,"code":"CO3133","name":"Học sâu và Ứng dụng","room":"BK.B6-415","k":"dl","target":"A (≥ 8,5)"}],"days":[{"w":"tuan-1","d":"2026-12-02","n":"Đêm nay","sl":"4:00","b":[["24:00","27:30","ielts","Học + làm BTVN cho buổi 13:00 ngày mai",""]]},{"w":"tuan-1","d":"2026-12-03","n":"","wk":"10:15","sl":"2:00","b":[["13:00","15:00","fix","Học IELTS (gia sư)",""],["15:30","18:30","proj","Sửa report ĐACN",""],["19:30","22:30","proj","Sửa report ĐACN",""],["23:00","25:30","proj","BTL CTRR · final check",""]]},{"w":"tuan-1","d":"2026-12-04","n":"Ngày BTL Học sâu cùng bạn","wk":"8:15","sl":"0:45","b":[["09:00","12:00","proj","BTL Học sâu (cùng bạn)",""],["13:00","18:00","proj","BTL Học sâu (cùng bạn)",""],["19:00","22:00","fix","Đi dạy",""]]},{"w":"tuan-1","d":"2026-12-05","n":"","wk":"7:00","sl":"1:00","b":[["08:00","11:00","fix","Đi dạy",""],["12:00","14:30","proj","BTL CTRR · final check",""],["14:45","17:45","ielts","Học + làm BTVN cho buổi 18:00",""],["18:00","20:00","fix","Học IELTS (gia sư)",""],["20:30","24:30","proj","BTL CTRR · final check",""]]},{"w":"tuan-1","d":"2026-12-06","n":"Xong ĐACN, nộp BTL CTRR; tối bắt đầu ôn thi","wk":"7:15","sl":"2:00","b":[["08:00","11:00","fix","Đi dạy",""],["12:00","16:00","proj","Sửa report ĐACN · hoàn thiện",""],["16:30","18:00","proj","BTL CTRR · soát lần cuối + nộp","Hạn 23:59."],["20:00","24:00","dl","MLP, backprop, hàm kích hoạt, hàm loss","Theo slide trường."]]},{"w":"tuan-2","d":"2026-12-07","n":"","wk":"8:15","sl":"2:00","b":[["09:30","13:30","ctrr","Đề tổng hợp #1 + chương yếu",""],["15:00","18:00","fix","Học trên trường",""],["20:00","24:00","lt","Python core + NumPy",""]]},{"w":"tuan-2","d":"2026-12-08","n":"","wk":"8:15","sl":"2:15","b":[["09:00","12:00","dl","Optimization, regularization, BatchNorm",""],["13:00","15:00","fix","Học trên trường",""],["20:00","24:30","lt","Pandas + trực quan hóa",""]]},{"w":"tuan-2","d":"2026-12-09","n":"","wk":"8:30","sl":"2:45","b":[["09:00","11:00","fix","Học trên trường",""],["13:00","15:00","fix","Học trên trường",""],["15:30","18:30","ielts","Học + làm BTVN cho buổi 10/12",""],["19:00","22:00","fix","Đi dạy",""],["23:00","26:00","ctrr","Chương yếu",""]]},{"w":"tuan-2","d":"2026-12-10","n":"","wk":"9:00","sl":"2:45","b":[["13:00","15:00","fix","Học IELTS (gia sư)",""],["15:30","19:00","dl","CNN",""],["21:00","25:30","ctrr","Đề tổng hợp #2 + chương yếu",""]]},{"w":"tuan-2","d":"2026-12-11","n":"","wk":"9:00","sl":"0:45","b":[["10:00","13:30","lt","Tiền xử lý dữ liệu + scikit-learn",""],["14:30","18:00","dl","RNN, LSTM, GRU + Attention, Transformer","Thêm AE/VAE/GAN nếu có trong syllabus."],["19:30","23:30","ctrr","Đề tổng hợp #3",""]]},{"w":"tuan-2","d":"2026-12-12","n":"","wk":"7:00","sl":"1:00","b":[["08:00","11:00","fix","Đi dạy",""],["14:30","17:30","ielts","Học + làm BTVN cho buổi 18:00",""],["18:00","20:00","fix","Học IELTS (gia sư)",""],["20:30","24:30","lt","Framework DL + phần còn lại của syllabus",""]]},{"w":"tuan-2","d":"2026-12-13","n":"","wk":"7:15","sl":"1:30","b":[["08:00","11:00","fix","Đi dạy",""],["13:00","16:30","dl","Vòng 2: MLP, backprop, optimization","Bài tính."],["17:00","20:00","ielts","Học + làm BTVN cho buổi 8:30 ngày mai",""],["21:00","24:30","ctrr","Đề tổng hợp #4 + dạng hay sai",""]]},{"w":"tuan-3","d":"2026-12-14","n":"Buổi IELTS cuối","wk":"7:45","sl":"2:30","b":[["08:30","10:30","fix","Học IELTS (gia sư)",""],["11:00","14:00","dl","Vòng 2: CNN","Bài tính."],["15:00","18:30","dl","Vòng 2: regularization, BatchNorm","Bài tính."],["21:00","25:00","ctrr","Đề tổng hợp #5",""]]},{"w":"tuan-3","d":"2026-12-15","n":"","wk":"8:45","sl":"2:30","b":[["10:00","13:30","lt","Vòng 2: Python core, NumPy",""],["15:00","18:30","lt","Vòng 2: Pandas, trực quan hóa",""],["21:00","25:00","ctrr","Đề tổng hợp #6 + chương yếu",""]]},{"w":"tuan-3","d":"2026-12-16","n":"","wk":"8:45","sl":"2:00","b":[["10:00","13:30","dl","Vòng 2: RNN, LSTM, GRU","Bài tính."],["15:00","18:30","dl","Vòng 2: Attention, Transformer","Thêm phần generative nếu có."],["20:30","24:30","ctrr","Đề tổng hợp #7",""]]},{"w":"tuan-3","d":"2026-12-17","n":"","wk":"8:15","sl":"1:15","b":[["09:30","13:00","lt","Vòng 2: tiền xử lý, scikit-learn",""],["14:30","18:00","dl","Đề cũ, bài tổng hợp",""],["20:00","24:00","hcm","Chương 1–3 (phần đã khoanh)",""]]},{"w":"tuan-3","d":"2026-12-18","n":"","wk":"7:30","sl":"0:30","b":[["09:00","12:30","ctrr","Đề tổng hợp #8 + dạng hay sai",""],["14:00","17:30","lt","Vòng 2: framework DL + phần còn lại",""],["19:30","23:30","hcm","Chương 4–6 (phần đã khoanh)",""]]},{"w":"tuan-3","d":"2026-12-19","n":"","wk":"6:45","sl":"0:00","b":[["08:00","11:30","lt","Mock #1",""],["13:00","16:30","lt","Ôn các phần sai trong mock #1",""],["18:30","22:30","hcm","Ôn toàn bộ + trắc nghiệm",""]]},{"w":"tuan-3","d":"2026-12-20","n":"Trước ngày thi Lập trình + TTHCM","wk":"6:15","sl":"23:30","b":[["07:30","11:00","lt","Mock #2",""],["12:30","16:00","lt","Ôn phần sai + tổng hợp toàn môn",""],["18:00","21:30","hcm","Ngân hàng câu hỏi toàn bộ",""]]},{"w":"tuan-thi","d":"2026-12-21","n":"Thi Lập trình 7:00 · TTHCM 13:00","wk":"5:45","sl":"1:00","b":[["07:00","08:30","exam","CO3135 · Lập trình cho AI & KHDL","BK.B6-506 · 90 phút"],["09:00","12:00","hcm","Ôn cấp tốc (tại CS2)",""],["13:00","13:50","exam","SP1037 · Tư tưởng Hồ Chí Minh","BK.B6-113 · 50 phút"],["16:00","19:00","ctrr","Đề tổng hợp #9 + công thức",""],["20:00","24:00","ctrr","Dạng hay sai + chương yếu",""]]},{"w":"tuan-thi","d":"2026-12-22","n":"Ngày của CTRR","wk":"7:15","sl":"1:15","b":[["08:30","12:00","ctrr","Đề tổng hợp #10",""],["13:30","17:30","ctrr","Dạng hay sai + chương yếu",""],["19:30","23:30","ctrr","Ôn tổng công thức + lỗi sai",""]]},{"w":"tuan-thi","d":"2026-12-23","n":"Thi CTRR 9:30 · chiều Học sâu","wk":"7:30","sl":"23:30","b":[["09:30","10:40","exam","CO1007 · Cấu trúc rời rạc","BK.B6-205 · 70 phút"],["13:00","18:00","dl","Ôn toàn bộ công thức + đề cũ",""],["19:00","21:30","gt","Khung lý thuyết + ví dụ cho đề tự luận",""]]},{"w":"tuan-thi","d":"2026-12-24","n":"Thi GTKD 7:00 · Học sâu 13:00","wk":"5:45","b":[["07:00","08:00","exam","IM3047 · Giao tiếp trong kinh doanh","BK.B6-208 · 60 phút"],["08:15","12:00","dl","Ôn tổng (tại CS2)",""],["13:00","14:30","exam","CO3133 · Học sâu và Ứng dụng","BK.B6-415 · 90 phút"]]}]};
+const K={ctrr:{n:'CTRR',f:'Cấu trúc rời rạc'},dl:{n:'Học sâu',f:'Học sâu'},lt:{n:'Lập trình',f:'Lập trình AI & KHDL'},hcm:{n:'TTHCM',f:'Tư tưởng HCM'},gt:{n:'GTKD',f:'Giao tiếp KD'},ielts:{n:'IELTS tự học',f:'IELTS tự học'},proj:{n:'Deadline',f:'BTL + ĐACN'},plan:{n:'Kế hoạch',f:'Kế hoạch'},fix:{n:'Lịch cố định'},exam:{n:'Thi'},rest:{n:''}};
+const ORDER=['ctrr','dl','lt','hcm','gt','ielts','proj','plan'];
+const VIEWS=['tuan-1','tuan-2','tuan-3','tuan-thi','ielts'];
+const WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const WS=['CN','T2','T3','T4','T5','T6','T7'];
+const $=s=>document.getElementById(s);
+const mins=t=>{const p=t.split(':');return +p[0]*60+ +p[1]};
+const hrs=b=>(mins(b[1])-mins(b[0]))/60;
+const fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:1});
+const fmt2=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+const dm=s=>{const x=pd(s);return x.getDate()+'/'+(x.getMonth()+1)};
+const now=new Date();
+const sd=new Date(now.getTime()-5*3600e3);
+const t0=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate());
+const todayS=t0.getFullYear()+'-'+String(t0.getMonth()+1).padStart(2,'0')+'-'+String(t0.getDate()).padStart(2,'0');
+const daysTo=s=>Math.round((pd(s)-t0)/864e5);
+const bid=(d,b)=>d+'_'+b[0];
+const hm=t=>{const x=mins(t)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const late=t=>mins(t)>=1440;
+const isStudy=k=>ORDER.includes(k);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('hk261-v3')||'[]'))}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('hk261-v3',JSON.stringify([...done]))}catch(e){}};
+const save=()=>{saveLocal();push()};
+let ref=null,ready=false,early=false,writing=false,dirty=false,pushT=null,tries=0;
+const setSync=(t,ok)=>{const el=$('sync');el.textContent=t;el.dataset.ok=ok?'1':''};
+function push(){if(!ready){early=true;return}clearTimeout(pushT);pushT=setTimeout(flush,400)}
+async function flush(){pushT=null;if(!ref)return;if(writing){dirty=true;return}writing=true;dirty=false;let retry=false;
+ try{await ref.set({done:[...done].sort()});tries=0;setSync('Đã đồng bộ: tick ở máy nào cũng hiện ở máy khác.',1)}
+ catch(e){if(e&&e.code==='unavailable'&&tries<2){tries++;retry=true}else{setSync('Chưa lưu được lên tài khoản; tick vẫn giữ trên trình duyệt này.',0)}}
+ writing=false;if(dirty||retry)setTimeout(flush,retry?700+Math.random()*900:0)}
+function sameSet(a){return a.size===done.size&&[...a].every(i=>done.has(i))}
+let filt=null,cur=null;
+
+const plan={},perDay={};
+for(const d of D.days){perDay[d.d]={};for(const b of d.b){if(!isStudy(b[2]))continue;const h=hrs(b);plan[b[2]]=(plan[b[2]]||0)+h;perDay[d.d][b[2]]=(perDay[d.d][b[2]]||0)+h}}
+const KS=ORDER.filter(k=>plan[k]);
+const N=D.days.length;['wkr','bars','dts','exr'].forEach(i=>{$(i).style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`});
+
+const up=D.exams.find(x=>daysTo(x.d)>=0);
+if(up){const n=daysTo(up.d);$('cdn').textContent=n;$('cdl').textContent=n===0?'Hôm nay có ca thi':'ngày đến ca thi '+(up===D.exams[0]?'đầu':'kế tiếp')+' ('+dm(up.d)+', '+up.s+')';if(n===0)$('cdn').textContent='0'}
+else{$('cdn').textContent='Xong';$('cdl').textContent='Đã thi hết 5 môn'}
+$('tix').innerHTML=D.exams.map(x=>{const n=daysTo(x.d);const lab=n>1?'còn '+n+' ngày':n===1?'ngày mai':n===0?'hôm nay':'đã thi';return `<div class="tk" style="--c:var(--${x.k})"><div class="th"><div class="dt">${dm(x.d)}</div><span class="left">${lab}</span></div><div class="tm">${WS[pd(x.d).getDay()]} · ${x.s} · ${x.dur} phút</div><div class="nm"><i></i>${esc(x.name)}</div><div class="rm">${x.code} · ${x.room}<br>Mục tiêu ${esc(x.target)}</div></div>`}).join('');
+
+const subj=['ctrr','dl','lt','hcm','gt'];
+const top=subj.reduce((a,k)=>plan[k]>plan[a]?k:a,subj[0]);
+const wkAvg=D.weeks.map(w=>{const ds=D.days.filter(d=>d.w===w.id);const t=ds.reduce((a,d)=>a+Object.values(perDay[d.d]).reduce((x,y)=>x+y,0),0);return{w,avg:t/ds.length,n:ds.length}});
+const heavy=wkAvg.reduce((a,c)=>c.avg>a.avg?c:a);
+$('find').textContent=`${K[top].f} nhận nhiều giờ nhất (${fmt(Math.round(plan[top]))} giờ); ${heavy.w.name.toLowerCase()} dày nhất, trung bình ${fmt(heavy.avg)} giờ tự học mỗi ngày`;
+$('leg').innerHTML=KS.map(k=>`<span style="--c:var(--${k})"><i></i>${K[k].f}</span>`).join('');
+$('wkr').innerHTML=wkAvg.map(o=>`<div style="grid-column:span ${o.n}">${o.w.name} · ${o.w.range}</div>`).join('');
+const MAX=12;
+$('bars').innerHTML=D.days.map(d=>{const p=perDay[d.d];const t=Object.values(p).reduce((a,c)=>a+c,0);return `<button class="col" type="button" data-d="${d.d}" aria-label="${WD[pd(d.d).getDay()]} ${dm(d.d)}: ${fmt(t)} giờ"><span class="v">${Math.round(t)}</span><span class="stk" style="height:${t/MAX*90}%">${ORDER.filter(k=>p[k]).map(k=>`<span style="--c:var(--${k});flex:${p[k]}"></span>`).join('')}</span></button>`}).join('');
+$('dts').innerHTML=D.days.map(d=>{const x=pd(d.d);return `<div class="${d.d===todayS?'now':''}"><b>${x.getDate()}</b><br>${WS[x.getDay()]}</div>`}).join('');
+$('exr').innerHTML=D.days.map(d=>{const ex=D.exams.filter(e=>e.d===d.d);return `<div>${ex.length?'<em>Thi</em>'+ex.map(e=>`<i style="--c:var(--${e.k})" title="${e.code}"></i>`).join(''):''}</div>`}).join('');
+
+function row(ds,b){
+ const[s,e,k,t,x]=b;const st=isStudy(k);const i=bid(ds,b);const dn=done.has(i);
+ const lab=k==='rest'?'':`<span class="lab">${K[k].n}${st?' · '+fmt2(hrs(b))+' giờ':''}</span>`;
+ return `<div class="row k-${k}${dn?' done':''}" data-k="${k}" style="--c:var(--${k})"><div class="t">${hm(s)}<small>→ ${hm(e)}</small>${late(e)?'<small class="nt">qua đêm</small>':''}</div><div class="bar"></div><div>${lab}<div class="tt">${esc(t)}</div>${x?`<div class="x">${esc(x)}</div>`:''}</div>${st?`<button class="ck" type="button" data-id="${i}" aria-pressed="${dn}" aria-label="Đã xong: ${esc(t)}"><span></span></button>`:'<span></span>'}</div>`;
+}
+function day(d){
+ const x=pd(d.d);const isT=d.d===todayS;
+ return `<article class="day${isT?' today':''}" id="d-${d.d}"><header><h3>${WD[x.getDay()]} ${dm(d.d)}</h3>${isT?'<span class="now">Hôm nay</span>':''}${d.n?`<span class="note">${esc(d.n)}</span>`:''}${d.wk||d.sl?`<span class="sleep">${d.wk?'Dậy ~'+esc(d.wk):''}${d.wk&&d.sl?' · ':''}${d.sl?'ngủ ~'+esc(d.sl):''}</span>`:''}</header>${d.b.map(b=>row(d.d,b)).join('')}</article>`;
+}
+function week(w){
+ const ds=D.days.filter(d=>d.w===w.id);const s={};
+ ds.forEach(d=>{for(const k in perDay[d.d])s[k]=(s[k]||0)+perDay[d.d][k]});
+ const tot=Object.values(s).reduce((a,c)=>a+c,0);
+ return `<div class="wk"><h2>${w.name} · ${w.range}: ${esc(w.title)}</h2><p class="goal">${esc(w.goal)}</p><p class="wks">${ORDER.filter(k=>s[k]).map(k=>`<span style="--c:var(--${k})"><i></i>${K[k].f} ${fmt(s[k])}h</span>`).join('')}<span class="tot">Tổng ${fmt(tot)} giờ tự học</span></p></div>`+ds.map(day).join('');
+}
+function applyFilt(){document.querySelectorAll('#v-week .row').forEach(r=>r.classList.toggle('off',!!filt&&r.dataset.k!==filt))}
+function prog(){
+ const dn={};let nb=0,nd=0;
+ for(const d of D.days)for(const b of d.b){if(!isStudy(b[2]))continue;nb++;if(done.has(bid(d.d,b))){nd++;dn[b[2]]=(dn[b[2]]||0)+hrs(b)}}
+ const T=Object.values(plan).reduce((a,c)=>a+c,0),DN=Object.values(dn).reduce((a,c)=>a+c,0);
+ $('ov').textContent=`${nd}/${nb} buổi · ${fmt(DN)}/${fmt(T)} giờ đã xong`;
+ $('prog').innerHTML=KS.map(k=>`<button class="pr${filt===k?' sel':''}" type="button" data-k="${k}" aria-pressed="${filt===k}" style="--c:var(--${k})"><span class="pn"><i></i>${K[k].f}</span><span class="ph">${fmt(dn[k]||0)}/${fmt(plan[k])} giờ</span><span class="pb"><span style="width:${(dn[k]||0)/plan[k]*100}%"></span></span></button>`).join('');
+}
+function show(v){
+ if(v===cur)return;cur=v;
+ document.querySelectorAll('#tabs [data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ const w=D.weeks.find(x=>x.id===v);
+ $('v-week').hidden=!w;$('v-ielts').hidden=v!=='ielts';
+ if(w){$('v-week').innerHTML=week(w);applyFilt()}
+}
+function go(v){show(v);if(location.hash!=='#'+v)location.hash=v}
+function defView(){const d=D.days.find(x=>x.d===todayS);if(d)return d.w;return todayS>D.days[D.days.length-1].d?'ielts':'tuan-1'}
+function goDay(ds){const d=D.days.find(x=>x.d===ds);if(!d)return;go(d.w);requestAnimationFrame(()=>{const el=$('d-'+ds);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})}
+function route(){const h=location.hash.slice(1);show(VIEWS.includes(h)?h:defView())}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
+$('go-today').addEventListener('click',()=>{if(D.days.some(x=>x.d===todayS))goDay(todayS);else go(defView())});
+$('bars').addEventListener('click',e=>{const c=e.target.closest('.col');if(c)goDay(c.dataset.d)});
+$('v-week').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const i=b.dataset.id;const on=!done.has(i);on?done.add(i):done.delete(i);b.setAttribute('aria-pressed',on);b.closest('.row').classList.toggle('done',on);save();prog()});
+$('prog').addEventListener('click',e=>{const b=e.target.closest('.pr');if(!b)return;filt=filt===b.dataset.k?null:b.dataset.k;prog();applyFilt()});
+let armT=null;
+$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Bấm lần nữa để xóa hết';armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='Xóa đánh dấu'},3500);return}clearTimeout(armT);done.clear();save();b.classList.remove('arm');b.textContent='Xóa đánh dấu';const v=cur;cur=null;show(v);prog()});
+addEventListener('hashchange',route);
+prog();route();
+function refresh(){const v=cur;cur=null;show(v);prog()}
+function adopt(arr){const n=new Set(arr.filter(i=>typeof i==='string'));if(sameSet(n))return;done=n;saveLocal();refresh()}
+(async()=>{
+ const C=window.claude;const off=t=>setSync(t||'Tick đang lưu trên trình duyệt này.',0);
+ if(!C||typeof C.use!=='function'){off();return}
+ let db=null,user=null;try{[db,user]=await Promise.all([C.use('db'),C.use('user')])}catch(e){}
+ if(!db||!user){off();return}
+ let uid=null;try{uid=await user.id()}catch(e){}
+ if(!uid){off();return}
+ let r;try{r=db.doc('data/users/'+uid+'/hk261')}catch(e){off();return}
+ ref=r;
+ const timer=setTimeout(()=>{if(!ready)off('Chưa kết nối được để đồng bộ; tick vẫn lưu trên trình duyệt này.')},10000);
+ r.onSnapshot(snap=>{
+  const arr=snap.exists&&Array.isArray((snap.data()||{}).done)?snap.data().done:null;
+  if(!ready){
+   if(snap.metadata.fromCache){if(arr&&!early)adopt(arr);return}
+   ready=true;clearTimeout(timer);
+   if(arr){if(early){arr.forEach(i=>{if(typeof i==='string')done.add(i)});saveLocal();refresh();push()}else adopt(arr)}
+   else if(done.size)push();
+   setSync('Đã đồng bộ: tick ở máy nào cũng hiện ở máy khác.',1);return}
+  if(pushT||writing||snap.metadata.hasPendingWrites)return;
+  if(arr)adopt(arr);
+ },()=>{clearTimeout(timer);ref=null;ready=false;off('Mất kết nối đồng bộ; tick vẫn lưu trên trình duyệt này.')});
+})();
+}
+</script>
+</body>
+</html>
